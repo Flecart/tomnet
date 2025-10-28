@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tomnet"
+version = "0.1.0"
+description = "Minimal ToMnet implementation: environments, agents, and observer with runnable experiments"
+authors = [
+  { name = "Angeloh" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+keywords = ["theory-of-mind", "meta-learning", "reinforcement-learning", "gridworld", "pytorch"]
+
+# Core runtime dependencies
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "seaborn>=0.12",
+  "networkx>=3.1",
+  "pillow>=10.0",
+  "PyYAML>=6.0",
+  "rich>=13.0",
+  "tqdm>=4.66",
+  "pydantic>=2.0",
+  "torch>=2.2",
+  "pygame>=2.5",
+]
+
+[project.optional-dependencies]
+# For development and linting (optional)
+dev = [
+  "ruff>=0.3.0",
+  "pytest>=7.4",
+  "ipython>=8.15",
+]
+
+[project.scripts]
+# convenience entrypoints if desired
+# tomnet-run = "tomnet.run_all:main"
+
+[tool.uv]
+# uv will read standard PEP 621 metadata. This section is optional.
+managed = true
+
+[tool.ruff]
+line-length = 100
+
